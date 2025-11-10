@@ -122,6 +122,37 @@ void requestEvent(void) {
   }
 #endif
 
+#if CONFIG_INTERRUPT
+  else if (base_cmd == SEESAW_INTERRUPT_BASE) {
+    // FIXME define the constants
+    if (module_cmd == 0) { //SEESAW_INTERRUPT_STATUS
+      uint32_t encoder_mask = 0;
+#if CONFIG_ENCODER
+      encoder_mask |= ENCODER0_INPUT_MASK;
+      encoder_mask |= ENCODER1_INPUT_MASK;
+      encoder_mask |= ENCODER2_INPUT_MASK;
+      encoder_mask |= ENCODER3_INPUT_MASK;
+#endif
+
+      byte status = 0;
+      if (g_irqFlags & ~encoder_mask) {
+        status |= 1;
+      }
+#if CONFIG_UART
+      if (CONFIG_UART_SERCOM.available()) {
+        status |= (1 << 1);
+      }
+#endif
+#if CONFIG_ENCODER
+      if (g_irqFlags & encoder_mask) {
+        status |= (1 << 2);
+      }
+#endif
+      Wire.write(status);
+    }
+  }
+#endif
+
   else {
     SEESAW_DEBUG(F("Unhandled cmd 0x"));
     SEESAW_DEBUGLN(base_cmd, HEX);
