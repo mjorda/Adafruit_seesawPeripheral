@@ -71,6 +71,21 @@ void requestEvent(void) {
       if (encoder_num < CONFIG_NUM_ENCODERS){
         Adafruit_seesawPeripheral_write32(g_enc_value[encoder_num]);
         g_enc_delta[encoder_num] = 0;
+#if CONFIG_INTERRUPT
+        if (encoder_num == 0) {
+          g_irqFlags &= ~ENCODER0_INPUT_MASK;
+        }
+        if (encoder_num == 1) {
+          g_irqFlags &= ~ENCODER1_INPUT_MASK;
+        }
+        if (encoder_num == 2) {
+          g_irqFlags &= ~ENCODER2_INPUT_MASK;
+        }
+        if (encoder_num == 3) {
+          g_irqFlags &= ~ENCODER3_INPUT_MASK;
+        }
+        Adafruit_seesawPeripheral_clearIRQ();
+#endif
       }
     }
     else if ((module_cmd & 0xF0) == SEESAW_ENCODER_DELTA) {
@@ -78,6 +93,21 @@ void requestEvent(void) {
       if (encoder_num < CONFIG_NUM_ENCODERS){
         Adafruit_seesawPeripheral_write32(g_enc_delta[encoder_num]);
         g_enc_delta[encoder_num] = 0;
+#if CONFIG_INTERRUPT
+        if (encoder_num == 0) {
+          g_irqFlags &= ~ENCODER0_INPUT_MASK;
+        }
+        if (encoder_num == 1) {
+          g_irqFlags &= ~ENCODER1_INPUT_MASK;
+        }
+        if (encoder_num == 2) {
+          g_irqFlags &= ~ENCODER2_INPUT_MASK;
+        }
+        if (encoder_num == 3) {
+          g_irqFlags &= ~ENCODER3_INPUT_MASK;
+        }
+        Adafruit_seesawPeripheral_clearIRQ();
+#endif
       }
     }
   }
